@@ -51,7 +51,7 @@
           isLaptop = true;
         };
         "otto@baby-server" = mkHomeConfiguration {
-          system = "x86_64-linux";
+          system = "aarch64-linux";
           username = "otto";
           homeDirectory = "/home/otto";
         };
