@@ -9,10 +9,19 @@
   };
   outputs = { nixpkgs, home-manager, ... }:
     let
+      # opkssh's test suite shells out to `ssh`/`sshd`, which aren't present
+      # in the sandboxed build environment, so its checkPhase always fails
+      # here. Disable checks for it rather than patching upstream nixpkgs.
+      overlays = [
+        (final: prev: {
+          opkssh = prev.opkssh.overrideAttrs (_: { doCheck = false; });
+        })
+      ];
+
       mkHomeConfiguration = { system, username, homeDirectory, isLaptop ? false }:
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
-            inherit system;
+            inherit system overlays;
             config.allowUnfree = true;
           };
           extraSpecialArgs = {

@@ -1,2 +1,3 @@
 - Perform atomic git commits with standard git tags and descriptions as you work, and always push directly after committing.
 - Always keep the project-level CLAUDE.md up to date as you make changes
+- `flake.nix` applies an `overlays` list to `pkgs` before building any `homeConfiguration`. Currently it disables `doCheck` for `opkssh`, whose test suite shells out to `ssh`/`sshd` and fails inside the Nix build sandbox (no such binaries on `$PATH` there). If `home-manager switch` fails on an upstream package's checkPhase for a similarly sandbox-related reason, add a similar override here rather than patching nixpkgs.
