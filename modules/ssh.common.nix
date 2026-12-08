@@ -41,10 +41,14 @@ in
         HostName = "shell1.doc.ic.ac.uk";
         User = "ow20";
       };
-
-      baby-server.HostName = "100.67.151.15";
-      strawberry-shortcake.HostName = "100.115.111.12";
-
+      baby-server = {
+        HostName = "100.67.151.15";
+        User = "otto";
+      };
+      strawberry-shortcake = {
+        HostName = "100.115.111.12";
+        User = "otto";
+      };
       boogle = {
         HostName = "135.181.56.36";
         User = "ow20";
