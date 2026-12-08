@@ -50,6 +50,11 @@
           homeDirectory = "/home/otto";
           isLaptop = true;
         };
+        "otto@baby-server" = mkHomeConfiguration {
+          system = "x86_64-linux";
+          username = "otto";
+          homeDirectory = "/home/otto";
+        };
         "ow20@server" = mkHomeConfiguration {
           system = "x86_64-linux";
           username = "ow20";
